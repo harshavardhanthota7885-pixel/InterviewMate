@@ -12,11 +12,40 @@ function handleAnswerChange(event) {
   }))
 }
 
-function handleNextQuestion() {
+async function handleNextQuestion() {
   if (currentQuestionIndex < questions.length - 1) {
     setCurrentQuestionIndex((previousIndex) => previousIndex + 1)
   } else {
-    setInterviewFinished(true)
+    try {
+      const answerList = questions.map(
+        (_, index) => answers[index] || ''
+      )
+
+      const response = await fetch(
+        `http://localhost:5000/api/interviews/${interviewId}/answers`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            answers: answerList,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to save answers')
+      }
+
+      setInterviewFinished(true)
+      alert('Interview answers saved successfully!')
+    } catch (error) {
+      console.error('Error saving interview answers:', error)
+      alert(error.message || 'Could not save your answers.')
+    }
   }
 }
 
@@ -27,6 +56,7 @@ function handleNextQuestion() {
 
   // Store questions returned by the backend
   const [questions, setQuestions] = useState([])
+  const [interviewId, setInterviewId] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState({})
@@ -79,7 +109,35 @@ async function handleStartInterview(event) {
       throw new Error(data.message || 'Failed to get questions')
     }
 
-    setQuestions(data.questions)
+    // Save the generated interview in MongoDB
+const saveResponse = await fetch(
+  'http://localhost:5000/api/interviews',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      role: interviewConfig.role,
+      difficulty: interviewConfig.level,
+      techStack: interviewConfig.techStack,
+      questionCount: interviewConfig.questionCount,
+      questions: data.questions,
+    }),
+  }
+)
+
+const savedData = await saveResponse.json()
+
+if (!saveResponse.ok) {
+  throw new Error(savedData.message || 'Failed to save interview')
+}
+
+// Store MongoDB interview ID
+setInterviewId(savedData.interviewId)
+
+// Display generated questions
+setQuestions(data.questions)
   } catch (error) {
     console.error('Error fetching interview questions:', error)
 
