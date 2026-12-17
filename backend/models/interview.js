@@ -51,6 +51,10 @@ const interviewSchema = new mongoose.Schema(
     },
 
     questions: [questionSchema],
+    answersSubmitted: {
+  type: Boolean,
+  default: false,
+},
 
     overallEvaluation: {
       overallScore: Number,
