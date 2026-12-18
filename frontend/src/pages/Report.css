@@ -1,0 +1,159 @@
+
+.report-page {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.report-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.report-heading h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.report-heading p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.overall-score-card {
+  text-align: center;
+  padding: 35px;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #24183e, #171724);
+  border: 1px solid #493078;
+  border-radius: 16px;
+}
+
+.overall-score-card h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.overall-score {
+  color: #c4a7ff;
+  font-size: 54px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.overall-score-card p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.report-section {
+  padding: 25px;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.report-section h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.report-section ul {
+  color: var(--text-secondary);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.question-reports {
+  margin-top: 35px;
+}
+
+.question-reports > h2 {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.question-report-card {
+  padding: 27px;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.question-report-card h3 {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.answer-review,
+.question-feedback {
+  padding: 18px;
+  margin-bottom: 18px;
+  background: var(--bg-input);
+  border-radius: 9px;
+}
+
+.answer-review h4,
+.question-feedback h4 {
+  color: #c4a7ff;
+  margin-bottom: 10px;
+}
+
+.answer-review p,
+.question-feedback p {
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.score-breakdown {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.score-breakdown p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.score-breakdown h4 {
+  color: #c4a7ff;
+  margin-top: 15px;
+}
+
+.question-feedback {
+  margin-top: 18px;
+  margin-bottom: 0;
+}
+
+.report-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .report-heading h1 {
+    font-size: 27px;
+  }
+
+  .overall-score {
+    font-size: 44px;
+  }
+
+  .question-report-card {
+    padding: 18px;
+  }
+
+  .report-actions {
+    flex-direction: column;
+  }
+
+  .report-actions button {
+    width: 100%;
+  }
+}
