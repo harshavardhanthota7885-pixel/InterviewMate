@@ -23,81 +23,86 @@ function NormalInterview() {
   const [interactionMode, setInteractionMode] = useState('text')
   const [isLoading, setIsLoading] = useState(false)
 
-  async function handleStartInterview(event) {
-    event.preventDefault()
+  
+async function handleStartInterview(event) {
+  event.preventDefault()
 
-    const controller = new AbortController()
+  const controller = new AbortController()
 
-    const timeoutId = setTimeout(() => {
-      controller.abort()
-    }, 30000)
+  const timeoutId = setTimeout(() => {
+    controller.abort()
+  }, 30000)
 
-    setIsLoading(true)
+  setIsLoading(true)
 
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/interview/questions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            role,
-            difficulty: level,
-            techStack,
-            questionCount: Number(questionCount),
-          }),
-          signal: controller.signal,
-        }
-      )
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Failed to generate questions')
+  try {
+    // Step 1: Generate interview questions
+    const response = await fetch(
+      `${API_BASE_URL}/api/interview/questions`,
+      {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          role,
+          difficulty: level,
+          techStack,
+          questionCount: Number(questionCount),
+        }),
+        signal: controller.signal,
       }
+    )
 
-      const saveResponse = await fetch(
-        `${API_BASE_URL}/api/interviews`,
-        {
-          method: 'POST',
-          credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            role,
-            difficulty: level,
-            techStack,
-            questionCount: Number(questionCount),
-            interactionMode,
-            questions: data.questions,
-          }),
-        }
-      )
+    const data = await response.json()
 
-      const savedData = await saveResponse.json()
-
-      if (!saveResponse.ok) {
-        throw new Error(savedData.message || 'Failed to save interview')
-      }
-
-      navigate(`/interview/${savedData.interviewId}`)
-
-    } catch (error) {
-      console.error('Interview generation error:', error)
-
-      if (error.name === 'AbortError') {
-        alert('Question generation is taking too long. Please try again.')
-      } else {
-        alert(error.message || 'Could not start interview.')
-      }
-    } finally {
-      clearTimeout(timeoutId)
-      setIsLoading(false)
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to generate questions')
     }
+
+    // Step 2: Save the interview
+    const saveResponse = await fetch(
+      `${API_BASE_URL}/api/interviews`,
+      {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          role,
+          difficulty: level,
+          techStack,
+          questionCount: Number(questionCount),
+          interactionMode,
+          questions: data.questions,
+        }),
+      }
+    )
+
+    const savedData = await saveResponse.json()
+
+    if (!saveResponse.ok) {
+      throw new Error(savedData.message || 'Failed to save interview')
+    }
+
+    navigate(`/interview/${savedData.interviewId}`)
+
+  } catch (error) {
+    console.error('Interview generation error:', error)
+
+    if (error.name === 'AbortError') {
+      alert('Question generation is taking too long. Please try again.')
+    } else {
+      alert(error.message || 'Could not start interview.')
+    }
+  } finally {
+    clearTimeout(timeoutId)
+    setIsLoading(false)
   }
+}
+
 
   return (
     <section className="normal-interview-page">
