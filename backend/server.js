@@ -1155,11 +1155,11 @@ app.post('/api/auth/login', loginLimiter, async (req, res) => {
 
     // Store JWT in an HttpOnly cookie
     res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 24 * 60 * 60 * 1000,
-    })
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  maxAge: 24 * 60 * 60 * 1000,
+})
 
     return res.status(200).json({
       message: 'Login successful!',
@@ -1196,11 +1196,11 @@ app.get('/api/auth/me', authMiddleware, (req, res) => {
 // Logout API
 app.post('/api/auth/logout', (req, res) => {
   res.clearCookie('token', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-  })
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  path: '/',
+})
 
   return res.status(200).json({
     message: 'Logout successful!',
