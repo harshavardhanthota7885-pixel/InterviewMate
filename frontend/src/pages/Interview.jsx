@@ -1,6 +1,9 @@
+
 import './Interview.css'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import VoiceInterview from './VoiceInterview'
+import API_BASE_URL from '../config/api'
 
 function Interview() {
   const { id } = useParams()
@@ -18,7 +21,10 @@ function Interview() {
     async function fetchInterview() {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/interviews/${id}`
+          `${API_BASE_URL}/api/interviews/${id}`,
+          {
+            credentials: 'include',
+          }
         )
 
         const data = await response.json()
@@ -68,9 +74,10 @@ function Interview() {
 
       // Step 1: Save answers in MongoDB
       const saveResponse = await fetch(
-        `http://localhost:5000/api/interviews/${id}/answers`,
+        `${API_BASE_URL}/api/interviews/${id}/answers`,
         {
           method: 'PUT',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -88,9 +95,10 @@ function Interview() {
 
       // Step 2: Evaluate answers using Gemini
       const evaluationResponse = await fetch(
-        `http://localhost:5000/api/interviews/${id}/evaluate`,
+        `${API_BASE_URL}/api/interviews/${id}/evaluate`,
         {
           method: 'POST',
+          credentials: 'include',
         }
       )
 
@@ -125,18 +133,28 @@ function Interview() {
     return <div className="page-message">Interview not found.</div>
   }
 
+  // Display voice interview when voice mode is selected
+  if (interview.interactionMode === 'voice') {
+    return <VoiceInterview interview={interview} />
+  }
+
   const currentQuestion = interview.questions[currentQuestionIndex]
+
   const isLastQuestion =
     currentQuestionIndex === interview.questions.length - 1
 
   return (
     <section className="interview-page">
       <div className="interview-heading">
+        <span className="interview-mode-label">
+             Text-Based Interview
+        </span>
+
         <h1>Your Mock Interview</h1>
 
-        <p>
-          {interview.role} · {interview.difficulty} · {interview.techStack}
-        </p>
+         <p>
+         {interview.role} · {interview.difficulty} · {interview.techStack}
+         </p>
       </div>
 
       <div className="question-card">
@@ -194,6 +212,7 @@ function Interview() {
           {!isLastQuestion ? (
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={() =>
                 setCurrentQuestionIndex((previous) => previous + 1)
               }

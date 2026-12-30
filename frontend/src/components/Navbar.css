@@ -1,67 +1,321 @@
 
+/* =================================
+   PREMIUM NAVBAR
+================================= */
+
 .navbar {
   width: 100%;
   min-height: 76px;
-  padding: 0 8%;
+  padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #11111c;
-  border-bottom: 1px solid #29293b;
+  background: var(--bg-navbar);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  transition: background var(--transition),
+              border-color var(--transition);
 }
 
+/* =================================
+   BRAND LOGO
+================================= */
+
 .navbar-logo {
-  font-size: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: -1px;
-  color: #ffffff;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+}
+
+.logo-accent {
+  color: var(--accent);
 }
 
 .navbar-logo:hover {
-  color: #a78bfa;
+  opacity: 0.9;
 }
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
 }
 
-.navbar-links a {
-  padding: 11px 18px;
-  border-radius: 9px;
-  color: #a1a1b5;
-  font-size: 14px;
+.navbar-links > a {
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
   font-weight: 600;
-  transition: 0.2s ease;
+  text-decoration: none;
+  transition: var(--transition);
 }
 
-.navbar-links a:hover {
-  color: #ffffff;
-  background: #252538;
+.navbar-links > a:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
 }
 
-.navbar-links a.active {
-  color: #ffffff;
-  background: #6d3ed1;
+.navbar-links > a.active {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
-@media (max-width: 600px) {
+/* =================================
+   THEME TOGGLE
+================================= */
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.theme-toggle:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  transform: rotate(12deg);
+  box-shadow: none;
+}
+
+/* =================================
+   PROFILE MENU
+================================= */
+
+.profile-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.profile-button {
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  border: 2px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.profile-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+  box-shadow: none;
+}
+
+.profile-avatar {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* =================================
+   PROFILE DROPDOWN
+================================= */
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 270px;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1000;
+  animation: dropdownAppear 0.18s ease;
+}
+
+@keyframes dropdownAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User details */
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 12px;
+}
+
+.profile-info strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.profile-info span {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Dropdown links */
+
+.navbar-links .profile-dropdown a {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  transition: var(--transition);
+}
+
+.navbar-links .profile-dropdown a:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+/* Divider */
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 5px 0;
+}
+
+/* Logout */
+
+.logout-button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: none;
+  box-shadow: none;
+}
+
+.logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 700px) {
   .navbar {
-    padding: 0 5%;
+    padding: 12px 4%;
     min-height: 68px;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .navbar-logo {
-    font-size: 21px;
+    font-size: 19px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
   }
 
   .navbar-links {
-    gap: 5px;
+    gap: 6px;
   }
 
-  .navbar-links a {
+  .navbar-links > a {
     padding: 9px 10px;
-    font-size: 12px;
+    font-size: 11px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .profile-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .profile-dropdown {
+    width: 245px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    align-items: center;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .navbar-links > a {
+    padding: 8px;
+    font-size: 10px;
   }
 }

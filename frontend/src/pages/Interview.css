@@ -1,120 +1,224 @@
 
 .interview-page {
-  max-width: 850px;
+  width: 100%;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 20px 0;
+  padding: 35px 20px 50px;
 }
+
+/* Heading */
 
 .interview-heading {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 35px;
+}
+
+.interview-mode-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  margin-bottom: 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
 }
 
 .interview-heading h1 {
-  font-size: 32px;
+  color: var(--text-primary);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
   margin-bottom: 10px;
 }
 
 .interview-heading p {
+  color: var(--text-secondary);
   font-size: 14px;
+  line-height: 1.7;
 }
 
+/* Question card */
+
 .question-card {
-  padding: 35px;
+  padding: 38px;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
 }
+
+/* Progress information */
 
 .question-progress {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 13px;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
 }
 
+/* Progress bar */
+
 .progress-track {
   height: 7px;
   width: 100%;
-  background: #29293b;
+  background: var(--border);
   border-radius: 20px;
   overflow: hidden;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #7c3aed, #a78bfa);
+  background: var(--accent);
   border-radius: 20px;
   transition: width 0.3s ease;
 }
 
+/* Question */
+
 .question-card h2 {
-  font-size: 21px;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.6;
   margin-bottom: 28px;
 }
 
 .question-card label {
   display: block;
-  color: #d4d4e2;
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 12px;
 }
 
+/* Answer textarea */
+
 .question-card textarea {
   width: 100%;
-  min-height: 200px;
-  padding: 16px;
+  min-height: 210px;
+  padding: 17px;
   resize: vertical;
   background: var(--bg-input);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 11px;
   outline: none;
+  font-family: inherit;
   font-size: 14px;
   line-height: 1.7;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 .question-card textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .question-card textarea::placeholder {
-  color: #77778c;
+  color: var(--text-muted);
 }
+
+/* Action buttons */
 
 .question-actions {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
-  margin-top: 25px;
+  margin-top: 27px;
 }
 
 .question-actions button {
-  min-width: 140px;
+  min-width: 145px;
+  min-height: 46px;
 }
 
+.question-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error messages */
+
+.interview-page .error-message {
+  margin-top: 15px;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Loading and page messages */
+
+.page-message {
+  max-width: 850px;
+  margin: 80px auto;
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.page-message.error-message {
+  color: var(--danger);
+}
+
+/* Responsive */
+
 @media (max-width: 600px) {
+  .interview-page {
+    padding: 25px 15px 35px;
+  }
+
+  .interview-heading {
+    margin-bottom: 25px;
+  }
+
   .interview-heading h1 {
-    font-size: 26px;
+    font-size: 29px;
   }
 
   .question-card {
-    padding: 22px 17px;
+    padding: 24px 18px;
+    border-radius: 14px;
   }
 
   .question-card h2 {
-    font-size: 18px;
+    font-size: 19px;
+    margin-bottom: 23px;
+  }
+
+  .question-card textarea {
+    min-height: 180px;
+    font-size: 14px;
+  }
+
+  .question-actions {
+    gap: 10px;
   }
 
   .question-actions button {
     min-width: 0;
     flex: 1;
     padding: 12px 8px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .question-card {
+    padding: 20px 14px;
+  }
+
+  .interview-heading h1 {
+    font-size: 26px;
   }
 }

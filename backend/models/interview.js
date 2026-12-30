@@ -1,5 +1,5 @@
 
-const mongoose = require('mongoose')
+import mongoose from 'mongoose'
 
 // Schema for each interview question
 const questionSchema = new mongoose.Schema({
@@ -21,13 +21,37 @@ const questionSchema = new mongoose.Schema({
     feedback: String,
   },
 })
+// Schema for voice interview transcript messages
+const voiceTranscriptSchema = new mongoose.Schema({
+  role: {
+    type: String,
+    enum: ['assistant', 'user'],
+    required: true,
+  },
 
+  text: {
+    type: String,
+    required: true,
+  },
+})
 // Schema for a complete interview
 const interviewSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+      required: true,
+    },
+
+    interviewType: {
+      type: String,
+      enum: ['normal', 'resume'],
+      default: 'normal',
+    },
+    interactionMode: {
+      type: String,
+      enum: ['text', 'voice'],
+      default: 'text',
     },
 
     role: {
@@ -50,11 +74,22 @@ const interviewSchema = new mongoose.Schema(
       required: true,
     },
 
+    resumeContext: {
+      type: String,
+      default: '',
+    },
+
     questions: [questionSchema],
+
+    voiceTranscript: {
+      type: [voiceTranscriptSchema],
+      default: [],
+   },
+
     answersSubmitted: {
-  type: Boolean,
-  default: false,
-},
+      type: Boolean,
+      default: false,
+    },
 
     overallEvaluation: {
       overallScore: Number,
@@ -75,4 +110,6 @@ const interviewSchema = new mongoose.Schema(
   }
 )
 
-module.exports = mongoose.model('Interview', interviewSchema)
+const Interview = mongoose.model('Interview', interviewSchema)
+
+export default Interview

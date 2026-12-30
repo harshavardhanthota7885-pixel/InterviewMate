@@ -1,6 +1,8 @@
+
 import './Report.css'
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import API_BASE_URL from '../config/api'
 
 function Report() {
   const { id } = useParams()
@@ -9,12 +11,17 @@ function Report() {
   const [interview, setInterview] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
     async function fetchReport() {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/interviews/${id}`
+          `${API_BASE_URL}/api/interviews/${id}`,
+          {
+            credentials: 'include',
+          }
         )
 
         const data = await response.json()
@@ -34,6 +41,42 @@ function Report() {
 
     fetchReport()
   }, [id])
+
+  // Delete the completed interview and its report
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      'Are you sure you want to permanently delete this interview report?\n\nThis will also delete all its questions, answers, and evaluation. This action cannot be undone.'
+    )
+
+    if (!confirmed) return
+
+    try {
+      setIsDeleting(true)
+      setDeleteError('')
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/interviews/${id}`,
+        {
+          method: 'DELETE',
+          credentials: 'include',
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to delete interview.')
+      }
+
+      // Return to history after successful deletion
+      navigate('/history')
+    } catch (error) {
+      console.error('Interview deletion error:', error)
+      setDeleteError(error.message || 'Could not delete interview.')
+    } finally {
+      setIsDeleting(false)
+    }
+  }
 
   if (isLoading) {
     return <div className="page-message">Loading your report...</div>
@@ -183,7 +226,19 @@ function Report() {
         <button onClick={() => navigate('/')}>
           Start New Interview
         </button>
+
+        <button
+          className="delete-interview-btn"
+          onClick={handleDelete}
+          disabled={isDeleting}
+        >
+          {isDeleting ? 'Deleting...' : 'Delete Interview'}
+        </button>
       </div>
+
+      {deleteError && (
+        <p className="error-message">{deleteError}</p>
+      )}
     </section>
   )
 }

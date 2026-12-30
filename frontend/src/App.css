@@ -1,4 +1,8 @@
 
+/* =================================
+   APP LAYOUT
+================================= */
+
 #root {
   min-height: 100vh;
   width: 100%;
@@ -7,7 +11,15 @@
 .app {
   min-height: 100vh;
   background: var(--bg-primary);
+  color: var(--text-primary);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
+
+/* =================================
+   PAGE CONTAINER
+================================= */
 
 .page-container {
   width: 100%;
@@ -16,41 +28,98 @@
   padding: 45px 30px 70px;
 }
 
-/* Common buttons */
+/* =================================
+   PRIMARY BUTTON
+================================= */
 
 button {
   border: none;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   padding: 13px 22px;
   background: var(--accent);
-  color: white;
+  color: #FFFFFF;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 button:hover:not(:disabled) {
   background: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 5px 16px rgba(239, 68, 68, 0.18);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* Secondary button */
+/* =================================
+   SECONDARY BUTTON
+================================= */
 
 .secondary-button {
-  background: #29293b;
+  background: var(--bg-card);
   color: var(--text-primary);
+  border: 1px solid var(--border);
 }
 
 .secondary-button:hover:not(:disabled) {
-  background: #38384f;
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  box-shadow: none;
 }
 
-/* Common headings */
+/* =================================
+   COMMON CARDS
+================================= */
+
+.card,
+.history-card,
+.question-report-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+input,
+select,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* =================================
+   HEADINGS AND TEXT
+================================= */
 
 h1,
 h2,
@@ -64,7 +133,9 @@ p {
   line-height: 1.7;
 }
 
-/* Loading and error messages */
+/* =================================
+   LOADING AND ERROR
+================================= */
 
 .page-message {
   padding: 70px 20px;
@@ -77,7 +148,9 @@ p {
   color: var(--danger);
 }
 
-/* Responsive layout */
+/* =================================
+   RESPONSIVE LAYOUT
+================================= */
 
 @media (max-width: 600px) {
   .page-container {
