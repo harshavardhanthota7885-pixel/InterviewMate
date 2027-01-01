@@ -3,14 +3,25 @@ import multer from 'multer'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { randomUUID } from 'crypto'
+import fs from 'fs/promises'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// Store uploaded files in the backend/uploads folder
+// Upload directory
+const uploadDirectory = path.resolve(__dirname, '../uploads')
+
+// Store uploaded files
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, path.resolve(__dirname, '../uploads'))
+  destination: async (req, file, cb) => {
+    try {
+      // Automatically create uploads folder if it doesn't exist
+      await fs.mkdir(uploadDirectory, { recursive: true })
+
+      cb(null, uploadDirectory)
+    } catch (error) {
+      cb(error)
+    }
   },
 
   filename: (req, file, cb) => {
@@ -44,7 +55,7 @@ const uploadResume = multer({
   storage,
   fileFilter,
   limits: {
-    fileSize: 5 * 1024 * 1024, // 5 MB
+    fileSize: 5 * 1024 * 1024,
     files: 1,
   },
 }).single('resume')
