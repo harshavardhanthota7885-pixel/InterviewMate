@@ -1232,6 +1232,19 @@ app.post(
       try {
         // 1. Check whether a resume was uploaded
         if (!req.file) {
+          console.log('Uploaded file details:', {
+  originalname: req.file.originalname,
+  path: req.file.path,
+  filename: req.file.filename,
+  size: req.file.size,
+})
+
+try {
+  await fs.access(req.file.path)
+  console.log('SUCCESS: Uploaded resume exists on disk.')
+} catch (error) {
+  console.error('ERROR: Uploaded resume does not exist:', error.message)
+}
           return res.status(400).json({
             success: false,
             message: 'Please upload your resume.',
